@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkyRate Cargo Manager</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="padding">    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by origin, destination, category or service">
+        <button onclick="searchRateCards()">Search</button>
+        <button onclick="clearSearch()">Clear</button>
+        <button class="clear-btn" onclick="clearAllRateCards()">Clear All</button>
+    </div>
+</div>
+
+  <header>
+    <h1>Route-wise Rate Card Manager</h1>
+    <p>Manage route rates and generate cargo quotations</p>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+    <button class="dark-btn" onclick="toggleDarkMode()">Dark Mode</button>
+  </header>
+
+  <main>
+    
+<section class="stats-container">
+
+  <div class="stat-card">
+    <h3 id="totalRoutes">0</h3>
+    <p>Total Routes</p>
+  </div>
+
+  <div class="stat-card">
+    <h3 id="totalCategories">0</h3>
+    <p>Cargo Categories</p>
+  </div>
+
+  <div class="stat-card">
+    <h3 id="totalServices">0</h3>
+    <p>Service Types</p>
+  </div>
+
+</section>
+
+    <section class="card">
+      <h2>Add Rate Card</h2>
+
+      <form id="rateForm">
+        <div class="form-group">
+          <label>Origin</label>
+          <input type="text" id="origin" placeholder="Hyderabad" required>
+        </div>
+
+        <div class="form-group">
+          <label>Destination</label>
+          <input type="text" id="destination" placeholder="Delhi" required>
+        </div>
+
+        <div class="form-group">
+          <label>Min Weight KG</label>
+          <input type="number" id="minWeight" required>
+        </div>
+
+        <div class="form-group">
+          <label>Max Weight KG</label>
+          <input type="number" id="maxWeight" required>
+        </div>
+
+        <div class="form-group">
+          <label>Cargo Category</label>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option>General</option>
+            <option>Electronics</option>
+            <option>Medicine</option>
+            <option>Documents</option>
+            <option>Food Items</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Service Type</label>
+          <select id="serviceType" required>
+            <option value="">Select Service</option>
+            <option>Standard</option>
+            <option>Express</option>
+            <option>Same Day</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Rate Per KG</label>
+          <input type="number" id="rate" required>
+        </div>
+
+        <button type="submit">Add Rate Card</button>
+      </form>
+    </section>
+    <section class="card full-width">
+  <h2>Recent Activity Log</h2>
+
+  <div id="activityLog" class="activity-log"></div>
+</section>
+
+    <section class="card">
+      <h2>Generate Quotation</h2>
+
+      <div class="form-group">
+        <label>Origin</label>
+        <input type="text" id="quoteOrigin" placeholder="Hyderabad">
+      </div>
+
+      <div class="form-group">
+        <label>Destination</label>
+        <input type="text" id="quoteDestination" placeholder="Delhi">
+      </div>
+
+      <div class="form-group">
+        <label>Weight KG</label>
+        <input type="number" id="quoteWeight">
+      </div>
+
+      <div class="form-group">
+        <label>Cargo Category</label>
+        <select id="quoteCategory">
+          <option value="">Select Category</option>
+          <option>General</option>
+          <option>Electronics</option>
+          <option>Medicine</option>
+          <option>Documents</option>
+          <option>Food Items</option>
+        </select>
+
+        
+      </div>
+
+      <div class="form-group">
+        <label>Service Type</label>
+        <select id="quoteService">
+          <option value="">Select Service</option>
+          <option>Standard</option>
+          <option>Express</option>
+          <option>Same Day</option>
+        </select>
+      </div>
+      <button class="print-btn" onclick="printQuotation()">Print Quotation</button>
+      <button onclick="generateQuotation()">Generate Quote</button>
+
+      <div id="quoteResult"></div>
+    </section>
+
+    <section class="card full-width">
+      <h2>Rate Cards List</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Weight Slab</th>
+            <th>Category</th>
+            <th>Service</th>
+            <th>Rate/KG</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="rateTable"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <footer>
+
+  <div class="footer-content">
+
+    <h3>SkyRate Cargo Manager</h3>
+
+    <p>
+      Smart Cargo Rate Management & Quotation System
+    </p>
+
+    <div class="footer-links">
+      <span>Route Management</span>
+      <span>Quotation Engine</span>
+      <span>Air Cargo Solutions</span>
+    </div>
+
+    <p class="copyright">
+      © 2026 SkyRate Cargo Manager. All Rights Reserved.
+    </p>
+
+  </div>
+
+</footer>
+</body>
+</html>
